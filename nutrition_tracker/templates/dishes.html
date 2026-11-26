@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}<section data-page="dishes" class="grid gap-6 md:grid-cols-2">
+  <h1 class="text-2xl font-semibold md:col-span-2">Dishes</h1>
+  <section aria-labelledby="dish-form-heading" class="rounded-lg bg-white p-4 shadow">
+    <h2 id="dish-form-heading" class="mb-3 text-lg font-semibold" data-form-heading>Add a custom dish</h2>
+    <form data-api="/api/dishes" data-dish-form class="space-y-3" novalidate>
+      <div>
+        <label for="dish-name" class="block text-sm font-medium">Name</label>
+        <input id="dish-name" name="name" type="text" maxlength="80" required class="mt-1 w-full rounded border p-2">
+        <p class="text-sm text-red-700" data-error-for="name"></p>
+      </div>
+      <div>
+        <label for="dish-basis" class="block text-sm font-medium">Measured by</label>
+        <select id="dish-basis" name="basis" class="mt-1 w-full rounded border p-2">
+          <option value="gram">Grams</option>
+          <option value="cup">Cups</option>
+          <option value="piece">Pieces</option>
+        </select>
+        <p class="text-sm text-red-700" data-error-for="basis"></p>
+      </div>
+      <div class="grid grid-cols-3 gap-3">
+        <div>
+          <label for="dish-carbs" class="block text-sm font-medium">Carbs (g)</label>
+          <input id="dish-carbs" name="carbs_per_unit" type="number" step="any" min="0" required class="mt-1 w-full rounded border p-2">
+          <p class="text-sm text-red-700" data-error-for="carbs_per_unit"></p>
+        </div>
+        <div>
+          <label for="dish-protein" class="block text-sm font-medium">Protein (g)</label>
+          <input id="dish-protein" name="protein_per_unit" type="number" step="any" min="0" required class="mt-1 w-full rounded border p-2">
+          <p class="text-sm text-red-700" data-error-for="protein_per_unit"></p>
+        </div>
+        <div>
+          <label for="dish-fat" class="block text-sm font-medium">Fat (g)</label>
+          <input id="dish-fat" name="fat_per_unit" type="number" step="any" min="0" required class="mt-1 w-full rounded border p-2">
+          <p class="text-sm text-red-700" data-error-for="fat_per_unit"></p>
+        </div>
+      </div>
+      <p class="text-sm text-slate-600">Enter the grams of each nutrient per gram, cup, or piece, matching the unit you chose.</p>
+      <p class="text-sm text-red-700" data-form-error role="alert"></p>
+      <div class="flex gap-2">
+        <button type="submit" class="rounded bg-emerald-600 px-4 py-2 font-medium text-white">Save dish</button>
+        <button type="button" data-cancel-edit hidden class="rounded border bg-white px-4 py-2">Cancel</button>
+      </div>
+    </form>
+  </section>
+  <section aria-labelledby="custom-heading" class="rounded-lg bg-white p-4 shadow">
+    <h2 id="custom-heading" class="mb-3 text-lg font-semibold">Your dishes</h2>
+    <ul class="space-y-2" data-custom-list></ul>
+    <p class="text-sm text-slate-600" data-custom-empty hidden>You have no custom dishes yet.</p>
+  </section>
+  <section aria-labelledby="starter-heading" class="md:col-span-2">
+    <h2 id="starter-heading" class="mb-3 text-lg font-semibold">Starter dishes</h2>
+    <ul class="grid gap-2 sm:grid-cols-2" data-starter-list></ul>
+  </section>
+</section>{% endblock %}

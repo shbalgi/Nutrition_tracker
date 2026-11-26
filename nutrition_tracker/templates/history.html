@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}<section data-page="history" class="space-y-4">
+  <h1 class="text-2xl font-semibold">History</h1>
+  <form class="flex flex-wrap items-end gap-3" data-history-form novalidate>
+    <div>
+      <label for="history-period" class="block text-sm font-medium">Period</label>
+      <select id="history-period" name="period" class="mt-1 rounded border p-2">
+        <option value="month">Monthly</option>
+        <option value="quarter">Quarterly</option>
+        <option value="year">Yearly</option>
+      </select>
+    </div>
+    <div>
+      <label for="history-end" class="block text-sm font-medium">Ending on</label>
+      <input id="history-end" name="end_date" type="date" class="mt-1 rounded border p-2">
+    </div>
+  </form>
+  <p class="text-sm text-red-700" data-form-error role="alert"></p>
+  <p class="text-sm text-slate-600" data-history-range></p>
+  <p class="text-sm text-slate-600" data-history-empty hidden>No meals or water logged in this period yet.</p>
+  <div class="grid gap-4 md:grid-cols-2" data-history-charts hidden></div>
+</section>{% endblock %}

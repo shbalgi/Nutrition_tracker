@@ -1,0 +1,4 @@
+@import "tailwindcss";
+
+@source "../nutrition_tracker/templates";
+@source "../nutrition_tracker/static/js";

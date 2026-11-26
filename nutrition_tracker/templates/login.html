@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Sign in · Nutrition Tracker{% endblock %}
+{% block content %}
+<section class="mx-auto max-w-md rounded-lg bg-white p-6 shadow">
+  <h1 class="mb-4 text-2xl font-semibold">Sign in</h1>
+  <form data-api="/api/auth/login" data-method="POST" data-redirect="{{ url_for('pages.dashboard') }}" class="space-y-4" novalidate>
+    <div>
+      <label for="email" class="block text-sm font-medium">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" required class="mt-1 w-full rounded border p-2">
+      <p class="text-sm text-red-700" data-error-for="email"></p>
+    </div>
+    <div>
+      <label for="password" class="block text-sm font-medium">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required class="mt-1 w-full rounded border p-2">
+      <p class="text-sm text-red-700" data-error-for="password"></p>
+    </div>
+    <p class="text-sm text-red-700" data-form-error role="alert"></p>
+    <button type="submit" class="w-full rounded bg-emerald-600 p-2 font-medium text-white">Sign in</button>
+  </form>
+  <p class="mt-4 text-sm">New here? <a href="{{ url_for('pages.register') }}" class="underline text-emerald-700">Create an account</a></p>
+</section>
+{% endblock %}

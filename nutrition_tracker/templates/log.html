@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}<section data-page="log" class="space-y-6">
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <h1 class="text-2xl font-semibold">Daily log</h1>
+    <div class="flex flex-wrap items-center gap-2">
+      <button type="button" data-shift-day="-1" class="rounded border bg-white px-3 py-1">Previous day</button>
+      <label for="log-date" class="sr-only">Date</label>
+      <input id="log-date" type="date" data-date-input class="rounded border p-1">
+      <button type="button" data-shift-day="1" class="rounded border bg-white px-3 py-1">Next day</button>
+    </div>
+  </div>
+  <p class="text-sm text-red-700" data-form-error role="alert"></p>
+  <div class="grid gap-6 md:grid-cols-2">
+    <section aria-labelledby="meal-heading" class="rounded-lg bg-white p-4 shadow">
+      <h2 id="meal-heading" class="mb-3 text-lg font-semibold">Meals</h2>
+      <form data-api="/api/meals" class="space-y-3" novalidate>
+        <input type="hidden" name="date" data-date-field>
+        <div>
+          <label for="meal-dish" class="block text-sm font-medium">Dish</label>
+          <select id="meal-dish" name="dish_ref" data-dish-select class="mt-1 w-full rounded border p-2"></select>
+          <p class="text-sm text-red-700" data-error-for="dish_ref"></p>
+        </div>
+        <div>
+          <label for="meal-basis" class="block text-sm font-medium">Unit</label>
+          <select id="meal-basis" name="basis" data-basis-select class="mt-1 w-full rounded border p-2"></select>
+          <p class="text-sm text-red-700" data-error-for="basis"></p>
+        </div>
+        <div>
+          <label for="meal-quantity" class="block text-sm font-medium">Quantity</label>
+          <input id="meal-quantity" name="quantity" type="number" step="any" min="0" required class="mt-1 w-full rounded border p-2">
+          <p class="text-sm text-red-700" data-error-for="quantity"></p>
+        </div>
+        <p class="text-sm text-red-700" data-form-error role="alert"></p>
+        <button type="submit" class="rounded bg-emerald-600 px-4 py-2 font-medium text-white">Add meal</button>
+      </form>
+      <ul class="mt-4 space-y-2" data-meal-list></ul>
+      <p class="mt-4 text-sm text-slate-600" data-meal-empty hidden>No meals logged for this day.</p>
+    </section>
+    <section aria-labelledby="water-heading" class="rounded-lg bg-white p-4 shadow">
+      <h2 id="water-heading" class="mb-3 text-lg font-semibold">Water</h2>
+      <form data-api="/api/water" class="space-y-3" novalidate>
+        <input type="hidden" name="date" data-date-field>
+        <div>
+          <label for="water-amount" class="block text-sm font-medium">Amount (ml)</label>
+          <input id="water-amount" name="amount_ml" type="number" step="any" min="1" max="5000" required class="mt-1 w-full rounded border p-2">
+          <p class="text-sm text-red-700" data-error-for="amount_ml"></p>
+        </div>
+        <p class="text-sm text-red-700" data-form-error role="alert"></p>
+        <button type="submit" class="rounded bg-emerald-600 px-4 py-2 font-medium text-white">Add water</button>
+      </form>
+      <ul class="mt-4 space-y-2" data-water-list></ul>
+      <p class="mt-4 text-sm text-slate-600" data-water-empty hidden>No water logged for this day.</p>
+    </section>
+  </div>
+</section>{% endblock %}
