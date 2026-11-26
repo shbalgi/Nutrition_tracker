@@ -1,16 +1,3 @@
-<!--
-SYNC IMPACT REPORT (temporary review scratch; remove before committing)
-Version change: template scaffold → 1.0.0 (initial ratification)
-Modified principles: none (initial version; template placeholders replaced)
-Added sections: Core Principles (4 principles), Technology Constraints,
-  Development Workflow & Quality Gates, Governance
-Removed sections: template example comments; template Principle 5 slot
-  (user requested four principles)
-Version bump rationale: initial adoption → 1.0.0
-Deferred TODOs: none
-Hooks: .specify/extensions.yml not present; no hooks checked
--->
-
 # Food Nutrition Tracker Constitution
 
 ## Core Principles
