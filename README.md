@@ -83,10 +83,12 @@ schema.sql                  Database schema
 src/input.css               Tailwind source styles
 tests/                      pytest unit and API tests
 specs/001-nutrition-tracker Specification, plan, data model, API contract, and tasks
+docs/                       Clarification log, review record, validation plan, and prompt log
+screenshots/                Screenshots of the app pages and verification output
 .specify/                   Spec Kit project constitution and templates
 ```
 
-Start with `specs/001-nutrition-tracker/spec.md` to see the requirements, and `.specify/memory/constitution.md` for the project principles.
+Start with `specs/001-nutrition-tracker/spec.md` to see the requirements, and `.specify/memory/constitution.md` for the project principles. The documents in `docs/` record the clarification answers, the review of the specification, the validation cases with expected outcomes, and the prompts used during development.
 
 ## Security
 
