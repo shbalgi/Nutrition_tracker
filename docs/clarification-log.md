@@ -32,5 +32,5 @@ Source: `specs/001-nutrition-tracker/spec.md`, section "Clarifications (Session 
 |---|---|---|
 | U1 | Whether the history nutrient selector should show all five nutrients at once. | Resolved. All five nutrients are shown as five graphs (FR-024). |
 | U2 | Targets are stored as current values, not per day. | Resolved. Each past day keeps the target that applied on that day (FR-029, `target_snapshots`). |
-| U3 | Starter dish nutrition values, including the 13 Indian dishes, are estimates. | Open. They are reference values, not verified data (Assumptions). Needs review by a nutrition source before real use. |
-| U4 | Age and weight plausibility ranges are set by the implementation, not by a stakeholder. | Open. Confirm the bounds in `nutrition_tracker/validation.py`. |
+| U3 | Starter dish nutrition values, including the 13 Indian dishes, are estimates. | Resolved (accepted). The project owner accepted the values as reference values sourced from USDA. |
+| U4 | Age and weight plausibility ranges are set by the implementation, not by a stakeholder. | Resolved. The project owner confirmed the bounds in `nutrition_tracker/validation.py`. |
